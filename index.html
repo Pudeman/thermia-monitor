@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b24">
+<title>Thermia Monitor</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#0e161e;--panel:#17232d;--panel2:#1d2c37;--line:#2c3d49;--text:#f2f7fa;--muted:#a1b3c0;
+  --mint:#68e0bd;--orange:#ffc080;--blue:#8fc9fa;--violet:#c3b0f8;--radius:18px;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-synthesis:none;
+}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 74% -20%,#19333a 0%,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{max-width:1180px;padding:0 28px;margin:auto}.topbar{border-bottom:1px solid var(--line);background:#101b24d9}.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:78px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:42px;height:42px;display:grid;place-items:center;background:var(--mint);color:#142d2a;border-radius:12px;font-size:26px;font-weight:700;flex:none}.brand strong{font-size:20px;letter-spacing:-.7px;display:block}.brand small{color:var(--muted);font-size:12px}
+.nav{display:flex;gap:22px;font-size:13px;font-weight:600;color:var(--muted)}.nav a{text-decoration:none;white-space:nowrap}.nav a:hover{color:var(--mint)}
+main{padding-top:30px!important;padding-bottom:38px!important}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:650}h1{font-size:clamp(28px,4vw,36px);line-height:1.13;letter-spacing:-1.3px;margin:6px 0 0}.source{font-size:12px;color:var(--muted);text-align:right;line-height:1.6}
+.notice{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #6b5439;background:#3a2f21;border-radius:12px;color:#ffdeaa;font-size:13px;line-height:1.5;margin-bottom:22px}.notice strong{color:#fff1d2}.noticeMark{height:25px;width:25px;flex:none;display:grid;place-items:center;border:1px solid #a87d45;border-radius:50%;font-weight:700}
+.overview{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:13px;margin-bottom:30px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.status{background:linear-gradient(145deg,#173b39,#172832 76%);border-color:#315650;position:relative;overflow:hidden}.status::after{content:"";position:absolute;right:-28px;bottom:-45px;width:145px;height:145px;border:1px solid #6ce2bd20;border-radius:50%;box-shadow:0 0 0 20px #6ce2bd0b,0 0 0 40px #6ce2bd08;pointer-events:none}.label{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 12px}.statusline{display:flex;align-items:center;gap:8px;color:var(--mint);font-size:14px;font-weight:650;position:relative;z-index:1}.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #68e0bd1c;flex:none}.status h2{margin:11px 0 6px;font-size:25px;letter-spacing:-.7px;line-height:1.16;position:relative;z-index:1}.status small{color:#b4ccc9;font-size:12px;position:relative;z-index:1}
+.value{font-size:clamp(29px,3.8vw,40px);font-weight:670;letter-spacing:-1.6px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}.unit{font-size:15px;letter-spacing:0;font-weight:500;color:var(--muted);margin-left:3px}.sub{color:var(--muted);font-size:12px;line-height:1.4;margin-top:8px}.warm{color:var(--orange)}.cool{color:var(--blue)}.mint{color:var(--mint)}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 12px}.section-title h2{font-size:20px;letter-spacing:-.45px;margin:0}.section-title span{font-size:12px;color:var(--muted)}section{scroll-margin-top:16px;margin-bottom:28px}.temp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.temp-card{padding:18px 19px 16px}.cardhead{display:flex;align-items:center;gap:10px;margin-bottom:16px}.cardhead h3{margin:0;font-size:15px;font-weight:650}.symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#293b40;color:var(--mint);font-size:19px;flex:none}.symbol.heat{background:#47392e;color:var(--orange)}.symbol.earth{background:#273c50;color:var(--blue)}.symbol.water{background:#38324c;color:var(--violet)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair>div+div{border-left:1px solid var(--line);padding-left:12px}.pair .value{font-size:29px;letter-spacing:-.9px}.pair .unit{font-size:13px}.pair .label{margin-bottom:5px;font-size:12px}
+.divline{height:1px;background:var(--line);margin:14px 0 10px}.detailrow{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px}.detailrow b{color:var(--text);font-size:13px;font-variant-numeric:tabular-nums}
+.chart-panel{padding:20px 20px 14px}.chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.chart-title{font-size:15px;font-weight:650}.chart-sub{font-size:12px;color:var(--muted);margin-top:5px}.segmented{display:flex;gap:3px;background:#0f1b24;border:1px solid var(--line);border-radius:10px;padding:3px}.segmented button{background:transparent;border:0;border-radius:7px;min-width:44px;padding:7px 10px;font-size:12px;color:var(--muted)}.segmented button[aria-pressed=true]{background:#31464f;color:var(--text);font-weight:650}.legend{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}.legend button{background:transparent;border:1px solid var(--line);padding:7px 10px;border-radius:8px;font-size:12px;display:flex;align-items:center;gap:7px}.legend button[aria-pressed=false]{opacity:.47}.swatch{width:9px;height:9px;border-radius:50%;background:var(--swatch);flex:none}.chartbox{position:relative;height:260px;min-width:0}canvas{display:block;width:100%;height:100%}.chart-caption{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.5}.chart-caption span{color:var(--text)}
+.runtime{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.runtime .value{font-size:28px;letter-spacing:-.8px}.runtime .label{min-height:30px;margin-bottom:8px}.footer{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.footer strong{color:var(--text);font-weight:600}.track{height:5px;background:#34424a;border-radius:3px;margin-top:12px;overflow:hidden}.fill{height:100%;background:var(--mint);border-radius:3px;width:0%}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1050px){.status{min-height:155px}.overview .panel{padding:21px}}
+@media(max-width:850px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.temp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.runtime{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:14px}.chartbox{height:230px}}
+@media(max-width:540px){.wrap{padding-left:15px;padding-right:15px}.topbar .wrap{min-height:68px}.brand strong{font-size:18px}.mark{width:36px;height:36px;font-size:23px}.nav{display:none}main{padding-top:21px!important}.heading{align-items:flex-start}.source{max-width:120px}.overview{gap:9px;margin-bottom:24px}.panel{padding:14px;border-radius:14px}.status{grid-column:span 2}.status h2{font-size:25px}.overview .panel:last-child{grid-column:span 2}.overview .panel:last-child .track{max-width:200px}.temp-grid{grid-template-columns:1fr;gap:10px}.temp-card{padding:16px}.pair .value{font-size:32px}.runtime{gap:9px}.runtime .value{font-size:25px}.runtime .label{min-height:0}.chart-panel{padding:14px 10px}.chart-top,.legend,.chart-caption{padding-inline:3px}.chartbox{height:214px}.section-title h2{font-size:18px}.section-title span{font-size:11px}.notice{font-size:12px}.source{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,opacity .15s}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <div class="brand"><div class="mark" aria-hidden="true">≈</div><div><strong>Thermia Monitor</strong><small>Calibra Eco 8 · Maalämpö</small></div></div>
+  <nav class="nav" aria-label="Sivun osiot"><a href="#yhteenveto">Yhteenveto</a><a href="#lampotilat">Lämpötilat</a><a href="#historia">Historia</a><a href="#kayntiajat">Käyntiajat</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="heading" id="yhteenveto"><div><div class="eyebrow">Maalämpöpumppu</div><h1>Tilannekuva</h1></div><div class="source" id="source">Demonäkymä<br>Ei laiteyhteyttä</div></div>
+  <div class="notice" id="notice" role="status"><div class="noticeMark" aria-hidden="true">i</div><div><strong>Esimerkkitiedot.</strong> Lämpöpumpun tiedonlukijaa ei ole vielä liitetty. Kaikki tämän näkymän arvot ja historia ovat kuvitteellisia.</div></div>
+  <section class="overview" aria-label="Tärkeimmät tiedot">
+    <article class="panel status"><p class="label">Toimintatila</p><div class="statusline" id="operating-status"><span class="dot"></span><span id="compressor-status">–</span></div><h2 id="operation">–</h2><small id="smart-mode">–</small></article>
+    <article class="panel"><p class="label">Ulkolämpötila</p><div class="value cool" id="outdoor">–</div><div class="sub">Ulkoilma</div></article>
+    <article class="panel"><p class="label">Käyttövesi</p><div class="value warm" id="hotWaterTop">–</div><div class="sub">Varaajan yläosa</div></article>
+    <article class="panel"><p class="label">Kompressorin kuormitus</p><div class="value mint" id="compressorPercent">–</div><div class="track" aria-hidden="true"><div class="fill" id="compressor-bar"></div></div><div class="sub" id="compressor-speed">–</div></article>
+  </section>
+  <section id="lampotilat" aria-labelledby="temp-title">
+    <div class="section-title"><h2 id="temp-title">Lämpötilat</h2><span>Menot ja paluut</span></div>
+    <div class="temp-grid">
+      <article class="panel temp-card"><div class="cardhead"><div class="symbol heat" aria-hidden="true">≋</div><h3>Lämmitysverkko</h3></div><div class="pair"><div><p class="label">Menovesi</p><div class="value warm" id="supply">–</div></div><div><p class="label">Paluuvesi</p><div class="value" id="return">–</div></div></div><div class="divline"></div><div class="detailrow"><span>Lämpötilaero</span><b id="heating-delta">–</b></div></article>
+      <article class="panel temp-card"><div class="cardhead"><div class="symbol earth" aria-hidden="true">↕</div><h3>Maapiiri</h3></div><div class="pair"><div><p class="label">Tuleva liuos</p><div class="value cool" id="brineIn">–</div></div><div><p class="label">Lähtevä liuos</p><div class="value" id="brineOut">–</div></div></div><div class="divline"></div><div class="detailrow"><span>Lämpötilaero</span><b id="brine-delta">–</b></div></article>
+      <article class="panel temp-card"><div class="cardhead"><div class="symbol water" aria-hidden="true">◉</div><h3>Käyttövesivaraaja</h3></div><div class="pair"><div><p class="label">Yläosa</p><div class="value warm" id="tank-top">–</div></div><div><p class="label">Alaosa</p><div class="value" id="hotWaterBottom">–</div></div></div><div class="divline"></div><div class="detailrow"><span>Kuuma kaasu</span><b id="hotGas">–</b></div></article>
+    </div>
+  </section>
+  <section id="historia" aria-labelledby="history-title">
+    <div class="section-title"><h2 id="history-title">Lämpötilahistoria</h2><span id="history-source">Esimerkkikäyrät</span></div>
+    <article class="panel chart-panel"><div class="chart-top"><div><div class="chart-title">Lämpötilat °C</div><div class="chart-sub" id="chart-subtitle">Viimeiset 24 tuntia · esimerkki</div></div><div class="segmented" role="group" aria-label="Aikajakso"><button type="button" data-hours="6" aria-pressed="false">6 h</button><button type="button" data-hours="12" aria-pressed="false">12 h</button><button type="button" data-hours="24" aria-pressed="true">24 h</button></div></div>
+    <div class="legend" role="group" aria-label="Näytettävät lämpötilat"><button type="button" data-series="supply" aria-pressed="true"><span class="swatch" style="--swatch:#ffc080"></span>Menovesi</button><button type="button" data-series="hotWaterTop" aria-pressed="true"><span class="swatch" style="--swatch:#c3b0f8"></span>Käyttövesi</button><button type="button" data-series="outdoor" aria-pressed="true"><span class="swatch" style="--swatch:#8fc9fa"></span>Ulkolämpötila</button><button type="button" data-series="brineIn" aria-pressed="false"><span class="swatch" style="--swatch:#68e0bd"></span>Maapiiri</button></div>
+    <div class="chartbox"><canvas id="chart" role="img" aria-label="Kuvitteellisen lämpötilahistorian kuvaaja"></canvas></div><div class="chart-caption" id="chart-caption" aria-live="polite"></div></article>
+  </section>
+  <section id="kayntiajat" aria-labelledby="runtime-title"><div class="section-title"><h2 id="runtime-title">Käyntiaikalaskurit</h2><span>Kumulatiiviset tunnit</span></div>
+    <div class="runtime"><article class="panel"><p class="label">Kompressori yhteensä</p><div class="value" id="totalHours">–</div></article><article class="panel"><p class="label">Käyttöveden tuotanto</p><div class="value" id="dhwHours">–</div></article><article class="panel"><p class="label">Lisälämmitys</p><div class="value" id="backupHours">–</div></article><article class="panel"><p class="label">Kompressorin kierrosluku</p><div class="value" id="rpm">–</div></article></div>
+  </section>
+  <footer class="footer"><span><strong>Thermia Monitor</strong> · v0.1</span><span>Vain tietojen näyttö · Ei laiteohjausta</span></footer>
+</main>
+<noscript><div class="wrap">Salli JavaScript nähdäksesi esimerkkitiedot ja kuvaajan.</div></noscript>
+<script>
+"use strict";
+// Normalized, read-only view data. No credentials, real measurements or device addresses.
+const demo = Object.freeze({
+  source: "demo", measuredAt: null, operation: "Lämmittää taloa",
+  compressorRunning: true, smartMode: "Smart-ohjaus: käytössä (esimerkki)",
+  outdoor: -4.2, hotWaterTop: 52.4, hotWaterBottom: 44.8,
+  supply: 34.8, return: 29.6, brineIn: 2.8, brineOut: -0.4,
+  hotGas: 67.5, compressorPercent: 42, rpm: 2680,
+  totalHours: 6320, dhwHours: 920, backupHours: 8
+});
+const $ = id => document.getElementById(id);
+const valid = Number.isFinite;
+const fmt = (v, digits = 1) => valid(v) ? v.toLocaleString("fi-FI",{minimumFractionDigits:digits,maximumFractionDigits:digits}) : "–";
+function number(id,v,unit,digits=1){
+  const node=$(id); node.textContent=fmt(v,digits);
+  if(valid(v)){const u=document.createElement("span");u.className="unit";u.textContent=unit;node.append(u);}
+}
+function delta(a,b){return valid(a)&&valid(b)?a-b:null;}
+function renderSnapshot(data){
+  const demoMode=data.source==="demo";
+  $("source").replaceChildren(document.createTextNode(demoMode?"Demonäkymä":"Mittausnäkymä"),document.createElement("br"),document.createTextNode(demoMode?"Ei laiteyhteyttä":data.measuredAt ? "Mittausaika: "+new Date(data.measuredAt).toLocaleString("fi-FI"):"Mittausaika puuttuu"));
+  if(!demoMode){
+    $("notice").textContent="Tietolähde: "+(typeof data.source==="string"?data.source:"tuntematon")+". Laiteyhteyden tilaa ei ole vielä toteutettu.";
+  }
+  $("operation").textContent=data.operation||"Toimintatila tuntematon";
+  $("compressor-status").textContent=data.compressorRunning===true?"Kompressori käy":data.compressorRunning===false?"Kompressori pysähtynyt":"Kompressorin tila tuntematon";
+  $("operating-status").style.color=data.compressorRunning===true?"var(--mint)":"var(--muted)";
+  $("smart-mode").textContent=data.smartMode||"Smart-ohjauksen tila tuntematon";
+  for(const key of ["outdoor","hotWaterTop","supply","return","brineIn","brineOut","hotWaterBottom"]) number(key,data[key],"°C");
+  number("tank-top",data.hotWaterTop,"°C");
+  number("compressorPercent",data.compressorPercent,"%",0);
+  $("compressor-speed").textContent=valid(data.rpm)?fmt(data.rpm,0)+" r/min":"Kierrosluku ei saatavilla";
+  $("compressor-bar").style.width=(valid(data.compressorPercent)?Math.max(0,Math.min(100,data.compressorPercent)):0)+"%";
+  $("heating-delta").textContent=valid(delta(data.supply,data.return))?fmt(delta(data.supply,data.return))+" °C":"–";
+  $("brine-delta").textContent=valid(delta(data.brineIn,data.brineOut))?fmt(delta(data.brineIn,data.brineOut))+" °C":"–";
+  $("hotGas").textContent=valid(data.hotGas)?fmt(data.hotGas)+" °C":"–";
+  for(const key of ["totalHours","dhwHours","backupHours"]) number(key,data[key],"h",0);
+  number("rpm",data.rpm,"r/min",0);
+}
+const series = [
+  {key:"supply",name:"Menovesi",color:"#ffc080"},
+  {key:"hotWaterTop",name:"Käyttövesi",color:"#c3b0f8"},
+  {key:"outdoor",name:"Ulkolämpötila",color:"#8fc9fa"},
+  {key:"brineIn",name:"Maapiiri",color:"#68e0bd"}
+];
+const selected=new Set(["supply","hotWaterTop","outdoor"]);
+let hours=24;
+// Deterministic fictional history anchored to the demonstration values.
+const sampleTime=Date.now();
+const history=Array.from({length:97},(_,i)=>{
+  const t=(i-96)/4;
+  return {time:sampleTime+t*3600000,
+    supply: demo.supply+2.6*Math.sin(t*.85)+.7*Math.sin(t*2.1),
+    hotWaterTop:demo.hotWaterTop+3.4*Math.sin(t*.44)+1.2*Math.sin(t*1.35),
+    outdoor:demo.outdoor+2.2*Math.sin(t*.23),
+    brineIn:demo.brineIn+.5*Math.sin(t*.8)};
+});
+function chart(){
+  const c=$("chart"),box=c.getBoundingClientRect();
+  if(box.width<1||box.height<1)return;
+  const w=box.width,h=box.height,dpr=Math.min(window.devicePixelRatio||1,3);
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  const ctx=c.getContext("2d");if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const pad={left:35,right:12,top:15,bottom:29},width=w-pad.left-pad.right,height=h-pad.top-pad.bottom;
+  const from=sampleTime-hours*3600000,points=history.filter(p=>p.time>=from),active=series.filter(s=>selected.has(s.key));
+  $("chart-subtitle").textContent="Viimeiset "+hours+" tuntia · esimerkki";
+  if(!active.length){ctx.fillStyle="#a1b3c0";ctx.font="13px sans-serif";ctx.textAlign="center";ctx.fillText("Valitse vähintään yksi lämpötila.",w/2,h/2);$("chart-caption").textContent="Ei valittuja käyriä.";return;}
+  const values=points.flatMap(p=>active.map(s=>p[s.key])).filter(valid);
+  const lo=Math.min(...values),hi=Math.max(...values);
+  const rawStep=Math.max(1,(hi-lo)/4),step=[1,2,5,10,20,50,100].find(s=>s>=rawStep)||100;
+  const min=Math.floor(lo/step)*step,max=Math.max(min+step,Math.ceil(hi/step)*step);
+  const x=time=>pad.left+(time-from)/(hours*3600000)*width;
+  const y=value=>pad.top+(max-value)/(max-min)*height;
+  ctx.font="11px -apple-system, BlinkMacSystemFont, sans-serif";ctx.textBaseline="middle";
+  for(let v=min;v<=max;v+=step){
+    ctx.strokeStyle="#2c3d49";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.left,y(v));ctx.lineTo(w-pad.right,y(v));ctx.stroke();
+    ctx.fillStyle="#a1b3c0";ctx.textAlign="right";ctx.fillText(fmt(v,0)+"°",pad.left-7,y(v));
+  }
+  const timeFormatter=new Intl.DateTimeFormat("fi-FI",{timeZone:"Europe/Helsinki",hour:"2-digit",minute:"2-digit"});
+  const ticks=w<420?3:6;
+  for(let i=0;i<=ticks;i++){
+    const t=from+i*(hours*3600000/ticks);
+    ctx.textAlign=i===0?"left":i===ticks?"right":"center";ctx.fillStyle="#a1b3c0";ctx.fillText(timeFormatter.format(t),x(t),h-9);
+  }
+  for(const s of active){
+    ctx.beginPath();ctx.strokeStyle=s.color;ctx.lineWidth=2.3;ctx.lineJoin="round";ctx.lineCap="round";
+    points.forEach((p,i)=>{if(i===0)ctx.moveTo(x(p.time),y(p[s.key]));else ctx.lineTo(x(p.time),y(p[s.key]));});
+    ctx.stroke();const last=points[points.length-1];ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x(last.time),y(last[s.key]),3,0,Math.PI*2);ctx.fill();
+  }
+  $("chart-caption").textContent="Kuvitteellisen jakson vaihteluvälit: "+active.map(s=>{const a=points.map(p=>p[s.key]);return s.name+" "+fmt(Math.min(...a))+"–"+fmt(Math.max(...a))+" °C";}).join(" · ");
+  c.setAttribute("aria-label","Esimerkkikuvaaja, "+hours+" tuntia: "+active.map(s=>s.name).join(", "));
+}
+document.querySelectorAll("[data-hours]").forEach(b=>b.addEventListener("click",()=>{
+  hours=Number(b.dataset.hours);document.querySelectorAll("[data-hours]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));chart();
+}));
+document.querySelectorAll("[data-series]").forEach(b=>b.addEventListener("click",()=>{
+  const key=b.dataset.series;if(selected.has(key))selected.delete(key);else selected.add(key);
+  b.setAttribute("aria-pressed",String(selected.has(key)));chart();
+}));
+renderSnapshot(demo);
+if("ResizeObserver" in window)new ResizeObserver(chart).observe($("chart").parentElement);
+else window.addEventListener("resize",chart);
+chart();
+</script>
+</body>
+</html>
