@@ -31,6 +31,32 @@ main{padding-top:30px!important;padding-bottom:38px!important}.heading{display:f
 
 [hidden]{display:none!important}
 .auth-panel{max-width:560px;margin:32px auto 90px;padding:25px}.auth-panel h2{margin:0 0 8px;font-size:23px;letter-spacing:-.4px}.auth-panel p{color:var(--muted);font-size:14px;line-height:1.55}.auth-form{display:grid;gap:12px;margin-top:20px}.auth-form label{font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:6px}.auth-form input{font:inherit;color:var(--text);background:#101b24;border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0;width:100%;font-size:16px}.auth-form input:focus{outline:2px solid var(--mint);outline-offset:1px}.action{font:inherit;font-weight:650;font-size:14px;background:var(--mint);color:#142d2a;border:none;border-radius:9px;padding:12px 16px}.action:disabled{opacity:.5;cursor:default}.action.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.auth-state{font-size:13px;min-height:20px;color:var(--muted);line-height:1.5}.auth-state.error{color:#ffb5a7}.account-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}.account-row .action{padding:7px 12px;font-size:12px}.account-row .auth-state{min-height:0}.notice.ok{color:#bceee1;background:#183830;border-color:#315650}.notice.ok strong{color:#e2fff7}.notice.danger{color:#ffbcb0;background:#412827;border-color:#78433c}.notice.warn{color:#ffdeaa;background:#3a2f21;border-color:#6b5439}.notice strong{color:inherit}.status[data-stale="true"]::after{display:none}.status[data-stale="true"]{background:var(--panel);border-color:var(--line)}
+
+/* A full-card colour for the heat pump's reported state; text and symbol
+   remain informative even without colour perception. */
+.status{
+  --state-accent:#c0c9d4;--state-start:#29323d;--state-end:#1b2632;--state-edge:#455362;--state-glow:#c0c9d420;
+  background:linear-gradient(145deg,var(--state-start),var(--state-end) 95%);
+  border-color:var(--state-edge);
+  min-height:172px;
+}
+.status[data-state="heat"]{--state-accent:#69e4ab;--state-start:#174434;--state-end:#1a302b;--state-edge:#39765a;--state-glow:#69e4ab23}
+.status[data-state="water"]{--state-accent:#ffb66b;--state-start:#4b301d;--state-end:#302820;--state-edge:#966338;--state-glow:#ffb66b24}
+.status[data-state="idle"]{--state-accent:#c0c9d4;--state-start:#303b48;--state-end:#202b36;--state-edge:#596777;--state-glow:#c0c9d41e}
+.status[data-state="transition"]{--state-accent:#85c5ff;--state-start:#193b58;--state-end:#1e2d40;--state-edge:#467cad;--state-glow:#85c5ff24}
+.status[data-state="heater"]{--state-accent:#ffdb59;--state-start:#4c421a;--state-end:#302d20;--state-edge:#8a7930;--state-glow:#ffdb5924}
+.status[data-state="alarm"]{--state-accent:#ff9898;--state-start:#54282d;--state-end:#38252b;--state-edge:#ad535b;--state-glow:#ff989828}
+.status .status-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.status .status-header .label{margin:0;color:#d0dbe2}
+.status-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;color:var(--state-accent);background:var(--state-glow);font-size:26px;font-weight:650;font-family:Arial,sans-serif;line-height:1}
+.status h2{color:var(--state-accent);margin:10px 0 9px;overflow-wrap:anywhere;line-height:1.16}
+.status .statusline{color:#f2f7fa;line-height:1.35}
+.status .dot{background:var(--state-accent);box-shadow:0 0 0 4px var(--state-glow)}
+.status small{display:block;color:#ced8e0;line-height:1.45;margin-top:8px;overflow-wrap:anywhere}
+.status::after{border-color:var(--state-glow);box-shadow:0 0 0 20px var(--state-glow),0 0 0 40px var(--state-glow);opacity:.37}
+.status[data-stale="true"]{--state-accent:#c0c9d4;--state-start:#29323d;--state-end:#1b2632;--state-edge:#455362;--state-glow:#c0c9d420;background:var(--panel);border-color:var(--line)}
+.status[data-stale="true"] .statusline{color:var(--muted)}
+@media(max-width:540px){.status{min-height:0}.status-icon{width:37px;height:37px;font-size:23px}.status h2{font-size:25px}}
 </style>
 </head>
 <body>
@@ -57,7 +83,12 @@ main{padding-top:30px!important;padding-bottom:38px!important}.heading{display:f
   <div class="notice warn" id="notice" role="status"><div class="noticeMark" aria-hidden="true">i</div><div id="notice-text">Odotetaan ensimmäistä mittausta.</div></div>
 
   <section class="overview" aria-label="Tärkeimmät tiedot">
-    <article class="panel status"><p class="label">Toimintatila</p><div class="statusline" id="operating-status"><span class="dot"></span><span id="compressor-status">–</span></div><h2 id="operation">–</h2><small id="smart-mode">–</small></article>
+    <article class="panel status" id="status-card" data-state="neutral" data-stale="true">
+      <div class="status-header"><p class="label">Toimintatila</p><span id="status-icon" class="status-icon" aria-hidden="true">?</span></div>
+      <h2 id="operation">Odotetaan mittausta</h2>
+      <div class="statusline" id="operating-status"><span class="dot" aria-hidden="true"></span><span id="compressor-status">–</span></div>
+      <small id="smart-mode">–</small>
+    </article>
     <article class="panel"><p class="label">Ulkolämpötila</p><div class="value cool" id="outdoor">–</div><div class="sub">Ulkoilma</div></article>
     <article class="panel"><p class="label">Käyttövesi</p><div class="value warm" id="hotWaterTop">–</div><div class="sub">Varaajan yläosa</div></article>
     <article class="panel"><p class="label">Kompressorin kuormitus</p><div class="value mint" id="compressorPercent">–</div><div class="track" aria-hidden="true"><div class="fill" id="compressor-bar"></div></div><div class="sub" id="compressor-speed">–</div></article>
@@ -80,7 +111,7 @@ main{padding-top:30px!important;padding-bottom:38px!important}.heading{display:f
     <div class="runtime"><article class="panel"><p class="label">Kompressori yhteensä</p><div class="value" id="totalHours">–</div></article><article class="panel"><p class="label">Käyttöveden tuotanto</p><div class="value" id="dhwHours">–</div></article><article class="panel"><p class="label">Ulkoinen lisälämmitys</p><div class="value" id="backupHours">–</div></article><article class="panel"><p class="label">Kompressorin kierrosluku</p><div class="value" id="rpm">–</div></article></div>
   </section>
   </div>
-  <footer class="footer"><span><strong>Thermia Monitor</strong> · v0.2</span><span>Vain tietojen näyttö · Ei laiteohjausta</span></footer>
+  <footer class="footer"><span><strong>Thermia Monitor</strong> · v0.3</span><span>Vain tietojen näyttö · Ei laiteohjausta</span></footer>
 </main>
 <noscript><div class="wrap">Salli JavaScript kirjautuaksesi ja nähdäksesi mittaustiedot.</div></noscript>
 <script>
@@ -107,17 +138,48 @@ function number(id,v,unit,digits=1){
  const n=$(id);n.textContent=fmt(v,digits);
  if(valid(v)){const u=document.createElement("span");u.className="unit";u.textContent=unit;n.append(u);}
 }
-function renderSnapshot(data){
+function describeStatus(data,fresh){
  const d=data||{};
- $("operation").textContent=typeof d.operation==="string"?d.operation:"Odotetaan mittausta";
- $("compressor-status").textContent=d.compressorRunning===true?"Kompressori käy":d.compressorRunning===false?"Kompressori pysähtynyt":"Kompressorin tila tuntematon";
- $("operating-status").style.color=d.compressorRunning===true?"var(--mint)":"var(--muted)";
- let details=[];
- if(typeof d.smartMode==="string")details.push(d.smartMode);
+ const operation=typeof d.operation==="string"&&d.operation.trim()?d.operation:"Toimintatila tuntematon";
+ const compressor=d.compressorRunning===true?"Kompressori käy":d.compressorRunning===false?"Kompressori pysähtynyt":"Kompressorin tila tuntematon";
+ const details=[];
  if(valid(d.internalHeaterStep)&&d.internalHeaterStep>0)details.push("Sähkövastus: porras "+fmt(d.internalHeaterStep,0));
  if(d.externalHeaterActive===true)details.push("Ulkoinen lisälämmitys päällä");
- if(d.alarmActive===true)details.push("Hälytys aktiivinen");
- $("smart-mode").textContent=details.join(" · ")||"Lisätilat eivät saatavilla";
+ if(typeof d.smartMode==="string"&&d.smartMode)details.push(d.smartMode);
+ if(!data)return {state:"neutral",icon:"?",title:"Odotetaan mittausta",subtitle:"Toimintatila ei vielä tiedossa",details:"Odotetaan mittausta tiedonlähettäjältä."};
+ if(!fresh)return {state:"neutral",icon:"?",title:"Ei ajantasaista tietoa",subtitle:"Viimeisin mittaus",details:[operation,compressor,d.alarmActive===true?"Viimeksi ilmoitettu hälytys":null].filter(Boolean).join(" · ")};
+ // Alarm always overrides auxiliary heat, which overrides the normal mode.
+ if(d.alarmActive===true)return {state:"alarm",icon:"⚠︎",title:"Häiriötilanne",subtitle:"Aktiivinen hälytys",details:[operation,compressor,"Tarkista lämpöpumppu",...details].join(" · ")};
+ if(d.externalHeaterActive===true||(valid(d.internalHeaterStep)&&d.internalHeaterStep>0))return {state:"heater",icon:"ϟ",title:"Lisälämmitys",subtitle:valid(d.internalHeaterStep)&&d.internalHeaterStep>0?"Sähkövastus käytössä":"Ulkoinen lisälämmitys käytössä",details:[operation,compressor,...details].join(" · ")};
+ let state="idle",icon="☾",title=operation,subtitle=compressor;
+ // Only an explicit, confirmed start signal may activate a startup label.
+ // The current sender does not yet publish this field; rpm==0 alone is not proof.
+ if(d.compressorStarting===true){state="transition";icon="↻";title="Käynnistymässä";details.unshift(operation);}
+ else switch(d.operationCode){
+   case 4:state="heat";icon="⌂";break;
+   case 3:case 7:state="water";icon="♨";break;
+   case 98:case 100:break;
+   case 99:title="Lepotila";details.unshift("Ei lämmitystarvetta");break;
+   // Other documented modes remain readable; cooling/defrost use blue.
+   case 2:case 5:case 8:state="transition";icon=d.operationCode===2?"↻":"❄︎";break;
+   case 6:state="heat";icon="♨";break;
+   default:state="neutral";icon="?";break;
+ }
+ return {state,icon,title,subtitle,details:details.join(" · ")||"Lisätilat eivät saatavilla"};
+}
+function renderStatusCard(data,fresh){
+ const view=describeStatus(data,fresh),card=$("status-card");
+ card.dataset.state=view.state;
+ card.dataset.stale=String(!fresh);
+ $("status-icon").textContent=view.icon;
+ $("operation").textContent=view.title;
+ $("compressor-status").textContent=view.subtitle;
+ $("smart-mode").textContent=view.details;
+}
+function renderSnapshot(data){
+ const d=data||{};
+ // During reset or before freshness has been checked, keep the card neutral.
+ renderStatusCard(data,false);
  for(const k of ["outdoor","hotWaterTop","supply","return","brineIn","brineOut","hotWaterBottom"])number(k,d[k],"°C");
  number("tank-top",d.hotWaterTop,"°C");number("compressorPercent",d.compressorPercent,"%",0);
  $("compressor-speed").textContent=valid(d.rpm)?fmt(d.rpm,0)+" r/min":"Kierrosluku ei saatavilla";
@@ -144,7 +206,7 @@ function status(){
    stale=age>120000||uploadedAge>120000||age< -60000||uploadedAge< -60000;
    $("source").textContent="Mittaus "+timeFmt.format(t);
  }else $("source").textContent="Ei mittausta";
- document.querySelector(".status").dataset.stale=String(stale||!connected||!!dataError);
+ renderStatusCard(latest,!!latest&&!stale&&connected&&!dataError);
  if(dataError){notice("danger",dataError);return;}
  if(!connected){notice("warn",latest?"Pilviyhteys katkesi – näytetään viimeksi vastaanotettu mittaus.":"Odotetaan Firebase-yhteyttä…");return;}
  if(!latest){notice("warn","Odotetaan ensimmäistä mittausta Mac miniltä.");return;}
